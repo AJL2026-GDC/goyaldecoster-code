@@ -1,3 +1,4 @@
+/* v25.61 — RAJCONTACT v1 (Dec 17 2026, Raj's voice note 7:06 AM): Raj's phone (407) 535-2877 and raj@goyaldecoster.com added to the site footer under the main line and info@. */
 /* v25.60 — RAJ v2 (Dec 17 2026, Raj's WhatsApp 7:06 and 7:15 AM): Raj's title and bio, word for word, on the home team strip (chip and panel) and /executive-team; position beside Freddy unchanged; headshot unchanged. */
 /* v25.59 — ELSIE-DEC14 v1 (Dec 14 2026, Elsie's notes to A.J.): flyer and sign maker no longer prints a gap in words with "fi" or "fl" (Office); Review a Transaction File searches SignNow by the agent's email and links to the new All transactions list on the admin page (login service v0.18). */
 /* v25.58 — SPDR-FILL v1 (Dec 14 2026, A.J. decision 3a): the Seller's Property Disclosure (SPDR-5) is fillable by the seller in SignNow (yes / no boxes and explanation lines). L1, S1 and S10 point at the rebuilt Rev 12-2026 packages; one guidance line added to the Residential Listing card. Data only. */
@@ -1385,3 +1386,13 @@ D.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;v
 D.addEventListener("reset",function(e){if(e.target&&e.target.id==="gd-ff")setTimeout(function(){var b=D.getElementById("gd-fdocs");if(b)[].forEach.call(b.querySelectorAll("select"),function(s){s.classList.remove("miss")})},0)});
 place();var n=0,iv=setInterval(function(){try{place()}catch(e){}if(++n>120)clearInterval(iv)},250);window.addEventListener("gdc:rendered",function(){setTimeout(place,0)});
 }()}catch(e){console.error("gdc footer FILES v2",e)}
+
+try{/*RAJCONTACT v1 (Dec 17 2026, Raj's WhatsApp voice note 7:06 AM): Raj's phone and email added to the site footer under "Call us" and the info@ email, same link styles*/!function(){var D=document;
+function run(){[].forEach.call(D.querySelectorAll('a.link-7[href^="tel:"]'),function(a){var box=a.parentNode&&a.parentNode.parentNode;if(!box||box.getAttribute("data-gdc-raj-contact"))return;var mail=box.querySelector('a[href^="mailto:info@goyaldecoster.com"]');if(!mail)return;box.setAttribute("data-gdc-raj-contact","1");
+ var w=D.createElement("div");w.className="gdc-raj-contact";w.style.marginTop="10px";
+ var t=D.createElement("a");t.href="tel:+14075352877";t.className="link-7";t.textContent="Raj Goyal, Co-Founder: +1 (407) 535-2877";
+ var d1=D.createElement("div");d1.appendChild(t);w.appendChild(d1);
+ var m=D.createElement("a");m.href="mailto:raj@goyaldecoster.com";m.className=mail.className;var m2=D.createElement("div");m2.className="text-block-8";m2.textContent="Email: raj@goyaldecoster.com";m.appendChild(m2);w.appendChild(m);
+ mail.parentNode.insertBefore(w,mail.nextSibling)})}
+run();"loading"===D.readyState&&D.addEventListener("DOMContentLoaded",run);addEventListener("load",run);[600,2000,5000].forEach(function(x){setTimeout(run,x)});
+}()}catch(e){console.error("gdc footer RAJCONTACT v1",e)}
