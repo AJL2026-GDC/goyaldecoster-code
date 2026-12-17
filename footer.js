@@ -1,3 +1,4 @@
+/* v25.62 — PHONEFIX v1 (Dec 17 2026, Raj's screenshots): category bar no longer floats over content on phones and tablets; footer menu wraps on phones instead of overlapping. */
 /* v25.61 — RAJCONTACT v1 (Dec 17 2026, Raj's voice note 7:06 AM): Raj's phone (407) 535-2877 and raj@goyaldecoster.com added to the site footer under the main line and info@. */
 /* v25.60 — RAJ v2 (Dec 17 2026, Raj's WhatsApp 7:06 and 7:15 AM): Raj's title and bio, word for word, on the home team strip (chip and panel) and /executive-team; position beside Freddy unchanged; headshot unchanged. */
 /* v25.59 — ELSIE-DEC14 v1 (Dec 14 2026, Elsie's notes to A.J.): flyer and sign maker no longer prints a gap in words with "fi" or "fl" (Office); Review a Transaction File searches SignNow by the agent's email and links to the new All transactions list on the admin page (login service v0.18). */
@@ -1396,3 +1397,9 @@ function run(){[].forEach.call(D.querySelectorAll('a.link-7[href^="tel:"]'),func
  mail.parentNode.insertBefore(w,mail.nextSibling)})}
 run();"loading"===D.readyState&&D.addEventListener("DOMContentLoaded",run);addEventListener("load",run);[600,2000,5000].forEach(function(x){setTimeout(run,x)});
 }()}catch(e){console.error("gdc footer RAJCONTACT v1",e)}
+
+try{/*PHONEFIX v1 (Dec 17 2026, Raj's WhatsApp screenshots 7:05 AM): (a) below desktop width the header scrolls away but the category bar stayed pinned 147px down, over Freddy's photo and other content: the bar now sits right under the header while it is on screen, else at the very top; (b) footer menu: HOME, LISTINGS and ABOUT printed on top of each other on phones; the menu now wraps on small screens*/!function(){var D=document;
+var st=D.createElement("style");st.textContent='@media (max-width:767px){ul.w-node-_31033ded-2ec2-f716-5cdb-6700d3ae3179-d3ae3168{display:flex!important;flex-wrap:wrap!important;grid-template-columns:none!important;gap:12px 26px!important}ul.w-node-_31033ded-2ec2-f716-5cdb-6700d3ae3179-d3ae3168>li{width:auto!important;margin:0!important}}';D.head.appendChild(st);
+function pos(){var b=D.querySelector(".gdc-pbar"),n=D.querySelector(".nav");if(!b||!n)return;var y=Math.max(0,Math.round(n.getBoundingClientRect().bottom));b.style.top=y+"px"}
+addEventListener("scroll",pos,{passive:true});addEventListener("resize",pos);addEventListener("load",pos);[300,1500,4000].forEach(function(x){setTimeout(pos,x)});pos();
+}()}catch(e){console.error("gdc footer PHONEFIX v1",e)}
