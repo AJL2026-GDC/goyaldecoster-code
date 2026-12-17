@@ -1,3 +1,4 @@
+/* v25.60 — RAJ v2 (Dec 17 2026, Raj's WhatsApp 7:06 and 7:15 AM): Raj's title and bio, word for word, on the home team strip (chip and panel) and /executive-team; position beside Freddy unchanged; headshot unchanged. */
 /* v25.59 — ELSIE-DEC14 v1 (Dec 14 2026, Elsie's notes to A.J.): flyer and sign maker no longer prints a gap in words with "fi" or "fl" (Office); Review a Transaction File searches SignNow by the agent's email and links to the new All transactions list on the admin page (login service v0.18). */
 /* v25.58 — SPDR-FILL v1 (Dec 14 2026, A.J. decision 3a): the Seller's Property Disclosure (SPDR-5) is fillable by the seller in SignNow (yes / no boxes and explanation lines). L1, S1 and S10 point at the rebuilt Rev 12-2026 packages; one guidance line added to the Residential Listing card. Data only. */
 /* v25.57 — FORMS-DEC26 v1 (Dec 14 2026, Elsie's Dec 11 "Contracts changes" email; A.J.: all six forms + RCD-9): the Florida Realtors forms effective Dec 7, 2026 replace the old ones. Start a New File and the package lists point at the Rev 12-2026 fillable packages for L1, L6, S1, S10, S2, S5, S8 (FARBAR-8, ASIS-8, SPDR-5, VAC-16 Rev 11/26, VLLA-6 Rev 12/26, CL-12); Condo Sale adds RCD-9 as If applicable. Data only, no behaviour change. Old packages stay in SignNow, renamed SUPERSEDED. */
@@ -484,12 +485,14 @@ if(P==="/agent-portal"){if(window.GDC_PORTAL&&window.GDC_PORTAL.ready)go();else 
 else{var tries=0;(function wait(){if((window.GDC_PORTAL&&window.GDC_PORTAL.ready)||tries>40)go();else{tries++;setTimeout(wait,100)}})()}
 }()}catch(e){console.error("gdc footer PORTAL v2",e)}
 
-try{/*RAJ v1 (Oct 20 2026): Raj Goyal's title per his own wording — home chip + panel, /executive-team*/!function(){var D=document,L1="President, Head of Development &amp; Investments",L2="Co-Founder of Red Rock Companies and Goyal &amp; DeCoster (G&amp;D)";
+try{/*RAJ v2 (Dec 17 2026, Raj's WhatsApp 7:15 AM, word for word): title and bio — home chip + panel, /executive-team. Was RAJ v1 (Oct 20): "President, Head of Development & Investments / Co-Founder of Red Rock Companies and Goyal & DeCoster (G&D)"*/!function(){var D=document,T="Co-Founder | Visionary Entrepreneur | Developer &amp; Investor",B="Raj Goyal is the co-founder of Goyal &amp; DeCoster and several Red Rock companies, a visionary serial entrepreneur with over 30 years of diversified business experience across real estate development, investments, manufacturing, technology, and international commerce. With over multibillion-dollar development pipeline, he specializes in identifying extraordinary opportunities, structuring complex transactions, building strategic partnerships, and transforming ambitious visions into reality. An unconventional thinker with a global perspective, Raj possesses a remarkable ability to see possibilities where others see limitations. His entrepreneurial philosophy extends beyond creating wealth and building successful enterprises; he believes in empowering people, creating meaningful opportunities, and leaving a lasting legacy through innovation, integrity, and purposeful leadership.";
 function norm(s){return(s||"").replace(/&nbsp;| /g," ").replace(/<br\s*\/?>/gi,"<br>").replace(/\s+/g," ").replace(/\s*<br>\s*/g,"<br>").replace(/(<br>)+$/,"").trim()}
 function run(){[].forEach.call(D.querySelectorAll("div,h3,p"),function(e){if(e.children.length>3||e.getAttribute("data-gdc-raj"))return;var h=norm(e.innerHTML),r=null;
- if(h==="Partner<br>Real Estate Developer"||h==="Real Estate Developer"||h==="Owner and Real Estate Developer")r=L1+"<br>"+L2;
- else if(/<br>(Owner and )?Real Estate Developer$/.test(h))r=h.replace(/<br>(Owner and )?Real Estate Developer$/,"<br>"+L1+"<br>"+L2);
- if(r){e.setAttribute("data-gdc-raj","1");e.innerHTML=r}})}
+ if(h==="Partner<br>Real Estate Developer"||h==="Real Estate Developer"||h==="Owner and Real Estate Developer")r=T;
+ else if(/<br>(Owner and )?Real Estate Developer$/.test(h))r=h.replace(/<br>(Owner and )?Real Estate Developer$/,"<br>"+T);
+ if(r){e.setAttribute("data-gdc-raj","1");e.innerHTML=r}});
+ var x=D.querySelector("section#raj-goyal p.paragraph-2");if(x&&!x.getAttribute("data-gdc-rajbio")){x.setAttribute("data-gdc-rajbio","1");x.innerHTML=B}
+ var y=D.querySelector('.w-tab-pane[data-w-tab="Raj"] p.paragraph-xl');if(y&&!y.getAttribute("data-gdc-rajbio")){y.setAttribute("data-gdc-rajbio","1");y.innerHTML="\u201c"+B+"\u201d"}}
 run();[300,1000,2500,5000,9000].forEach(function(t){setTimeout(run,t)});
 if(window.MutationObserver){var q;new MutationObserver(function(){clearTimeout(q);q=setTimeout(run,150)}).observe(D.body,{childList:true,subtree:true})}
 }()}catch(e){}
