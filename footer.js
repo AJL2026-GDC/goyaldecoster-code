@@ -1,3 +1,4 @@
+/* v25.64 — COFOUNDERS v1 (Dec 18 2026, Raj on the Dec 17 2:16 PM call; A.J.: equal proportion): on the home page "The Team" window, Freddy DeCoster and Raj Goyal both show when the page opens, side by side, same photo size, same text size, same bio length (Read More opens the full bio). Clicking any person below shows that person alone, as before. Photos and bios are not changed. Freddy's title line in the window reads "Co-Founder | Owner and Broker of Record" (A.J. decision 2b, Dec 18). Phones: the people cards no longer cover the Read More button. */
 /* v25.63 — PHONEFIX v1.1 (Dec 17 2026): footer menu wrap extended from phones to every width under 1280px (tablets and laptops showed the same overlap). v25.62 — PHONEFIX v1 (Dec 17 2026, Raj's screenshots): category bar no longer floats over content on phones and tablets; footer menu wraps instead of overlapping. */
 /* v25.61 — RAJCONTACT v1 (Dec 17 2026, Raj's voice note 7:06 AM): Raj's phone (407) 535-2877 and raj@goyaldecoster.com added to the site footer under the main line and info@. */
 /* v25.60 — RAJ v2 (Dec 17 2026, Raj's WhatsApp 7:06 and 7:15 AM): Raj's title and bio, word for word, on the home team strip (chip and panel) and /executive-team; position beside Freddy unchanged; headshot unchanged. */
@@ -1403,3 +1404,31 @@ var st=D.createElement("style");st.textContent='@media (max-width:1279px){ul.w-n
 function pos(){var b=D.querySelector(".gdc-pbar"),n=D.querySelector(".nav");if(!b||!n)return;var y=Math.max(0,Math.round(n.getBoundingClientRect().bottom));b.style.top=y+"px"}
 addEventListener("scroll",pos,{passive:true});addEventListener("resize",pos);addEventListener("load",pos);[300,1500,4000].forEach(function(x){setTimeout(pos,x)});pos();
 }()}catch(e){console.error("gdc footer PHONEFIX v1",e)}
+/* v25.64 COFOUNDERS v1 */try{!function(){var D=document,T=D.querySelector('#about .w-tabs[data-current="Freddy"]');if(!T)return;
+var C=T.querySelector('.w-tab-content'),M=T.querySelector('.w-tab-menu');if(!C||!M||!C.querySelector('[data-w-tab="Raj"]'))return;
+var P='.w-tabs.gdc-cof>.w-tab-content',F=P+'>.w-tab-pane[data-w-tab="Freddy"]',R=P+'>.w-tab-pane[data-w-tab="Raj"]',G='>.w-layout-grid';
+var st=D.createElement('style');st.textContent=
+P+'{display:grid!important;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}'+
+P+'>.w-tab-pane{display:none!important}'+
+F+','+R+'{display:block!important;opacity:1!important;transform:none!important;order:2}'+F+'{order:1}'+
+F+G+','+R+G+'{height:100%;box-sizing:border-box}'+
+F+' p.paragraph-xl,'+R+' p.paragraph-xl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--gdc-cof-n,9);max-height:var(--gdc-cof-h,none);box-sizing:border-box;overflow:hidden}'+
+'body #about .w-tabs.gdc-cof>.w-tab-menu>a.w-tab-link[data-w-tab="Freddy"],body #about .w-tabs.gdc-cof>.w-tab-menu>a.w-tab-link[data-w-tab="Raj"]{border:1px solid #B88B34!important;background:#fff!important;opacity:1!important}'+
+'@media (min-width:992px){'+
+F+G+','+R+G+'{grid-template-columns:200px 1fr!important;grid-template-rows:auto 1fr auto;gap:20px 24px!important;align-content:start}'+
+F+G+'>img,'+R+G+'>img{width:200px!important;height:250px!important}'+
+F+G+'>div,'+R+G+'>div{display:contents}'+
+F+G+'>div>.utility-margin-bottom-2rem,'+R+G+'>div>.utility-margin-bottom-2rem{grid-column:2;grid-row:1;align-self:center;margin-bottom:0!important}'+
+F+G+'>div>p,'+R+G+'>div>p{grid-column:1/-1;grid-row:2;margin-bottom:8px!important;padding-top:0!important;align-self:start}'+
+F+G+'>div>a,'+R+G+'>div>a{grid-column:1/-1;grid-row:3;justify-self:start;align-self:end}'+
+'}@media (max-width:991px){'+P+'{grid-template-columns:1fr}}'+
+/* phones: the first person card sat on top of the Read More button (found Dec 18); the cards now start below the window */
+'@media (max-width:767px){#about .w-tabs>.w-tab-content{margin-bottom:110px!important}}';
+D.head.appendChild(st);
+function ttl(){try{var b=C.querySelector('[data-w-tab="Freddy"] .utility-margin-bottom-2rem');if(!b)return;var w=D.createTreeWalker(b,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){if(n.nodeValue.replace(/\s+/g,' ').trim()==='Owner and Broker of Record')n.nodeValue='Co-Founder | Owner and Broker of Record'}}catch(e){}}
+var on=true;T.classList.add('gdc-cof');
+function fit(){if(!on)return;var p=C.querySelector('[data-w-tab="Freddy"] p.paragraph-xl');if(!p)return;var cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight)||27;T.style.setProperty('--gdc-cof-n','999');T.style.setProperty('--gdc-cof-h','none');var pd=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),n=Math.max(4,Math.round((p.scrollHeight-pd)/lh));T.style.setProperty('--gdc-cof-n',String(n));T.style.setProperty('--gdc-cof-h',Math.ceil(n*lh+pd)+'px')}
+function off(e){if(!on)return;var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a||!M.contains(a))return;on=false;T.classList.remove('gdc-cof');T.style.removeProperty('--gdc-cof-n');T.style.removeProperty('--gdc-cof-h')}
+M.addEventListener('click',off,true);M.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'||e.key==='ArrowLeft')off(e)},true);
+addEventListener('resize',fit);addEventListener('load',function(){ttl();fit()});[200,900,2500,5000].forEach(function(x){setTimeout(function(){ttl();fit()},x)});ttl();fit();
+}()}catch(e){console.error("gdc footer COFOUNDERS v1",e)}
