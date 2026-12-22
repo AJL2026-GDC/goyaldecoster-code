@@ -1,3 +1,4 @@
+/* v25.72 — EDUREG v1.1 (Dec 22 2026, A.J.: "1. a" = publish): LIVE=true, the registration form on /education now shows on www. */
 /* v25.71 — EDUREG v1 (Dec 22 2026, A.J.: a registration form for Red Rock University sessions that feeds a simple recruiting list in Admin): form on /education (HELD on staging only until LIVE=true) and a new Admin tile "Session Registrations" (login service v0.22). */
 /* v25.70 — EDU v1.1 (Dec 21 2026, A.J.: "1. b" = publish now): LIVE=true, the EDUCATION menu item and /education now show on www. */
 /* v25.69 — EDU v1 (Dec 21 2026, A.J.): top menu item EDUCATION and the public page /education with Red Rock University, 2027 Education Program: dates by term and the full document. HELD on staging only (LIVE=false) until Freddy or Elsie confirm the program may be advertised before session 1 (Jan 12). */
@@ -1605,7 +1606,7 @@ function tick(){try{nav();page()}catch(e){}}
 tick();D.addEventListener("DOMContentLoaded",tick);addEventListener("load",tick);[300,1200,3000].forEach(function(x){setTimeout(tick,x)});
 }()}catch(e){console.error("gdc footer EDU v1",e)}
 try{/*EDUREG v1 (Dec 22 2026, A.J.: "a customized CRM that links to the back end of the admin side ... logging information for agents that would like to register for an upcoming session"; his choices 1a to 4a). A registration form on /education: name, email, mobile, brokerage, license, sessions, in person or Zoom; three optional questions; a box to tick for contact about the program and career opportunities. It sends to the login service (v0.22, POST /edu/register), which keeps the list for directors and the Managing Broker only. Nothing is stored on this site. HELD: the form shows on the staging site only until LIVE is set to true; on www the page keeps the email and phone line.*/!function(){
-var D=document,LIVE=false,STG=/\.webflow\.io$/.test(location.hostname);
+var D=document,LIVE=true,STG=/\.webflow\.io$/.test(location.hostname);
 if(!/^\/education\/?$/.test(location.pathname)||!(LIVE||STG))return;
 var API="https://gdc-portal-auth.andrewjlash.workers.dev",MO={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"},BUSY=0;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
