@@ -1,3 +1,4 @@
+/* v25.79 — NOTICES v1 (Dec 30 2026, A.J. + Elsie: "check it off and then sends them like a quick message that says like, this document has been reviewed"): when the Managing Broker or a director ticks a document as reviewed on the back-office admin page, the agent sees one short line at the top of the back office, with a Got it button. Needs login service v0.23; silent with an older one. No other change. */
 /* v25.78 — CAOT v1 (Dec 29 2026, A.J.: "1. a 2. a" after Priya Goyal's tenant-side office lease): the Commercial Lease (S8) and Commercial Lease Listing (L5) cards list the new Compensation Agreement - Owner/Listing Broker to Tenant's Broker (CAOT-3, Rev 12/26), If applicable, each with a note on when to use it. The SignNow packages already carry the form (same package ids); the blank opens from the Forms Library. Text only; no other change. */
 /* v25.77 — AGENTS v1.1.1 (Dec 29 2026, A.J.: "crop or adjust his picture so that his face is centered"): Walter Mackelburg headshot swapped for a re-crop centered on his face. No other change. */
 /* v25.76 — AGENTS v1.1 (Dec 29 2026, A.J.: "Please publish Walter's bio and picture to the Goyal and DeCoster website"): Walter Mackelburg on /agents, in the home team strip order and the credential line. Order: after Feionne (bachelor's degree, last among equals). Package fully executed Dec 28. */
@@ -1673,3 +1674,28 @@ D.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.targe
 function tick(){try{build()}catch(e){}}
 tick();D.addEventListener("DOMContentLoaded",tick);addEventListener("load",tick);[350,1300,3200].forEach(function(x){setTimeout(tick,x)});
 }()}catch(e){console.error("gdc footer EDUREG v1",e)}
+try{/*NOTICES v1 (Dec 30 2026, A.J. + Elsie). A short message for the signed-in person at the top of the back office. Today there is one kind: "This document has been reviewed: NAME (ADDRESS). Reviewed by NAME.", left when a document is ticked as reviewed on the admin page (login service v0.23, /portal/notices). Got it clears it. Nothing shows when there is no message or when the service is older.*/!function(){
+if(!/^\/agent-portal\/?$/.test(location.pathname))return;
+var D=document,ITEMS=null,BUSY=0,TRIES=0;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function api(p,o){return window.gdcApi?window.gdcApi(p,o):Promise.resolve({__status:0})}
+function when(t){try{return new Date(Number(t)).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function css(){if(D.getElementById("gd-nt-css"))return;var s=D.createElement("style");s.id="gd-nt-css";s.textContent=
+"#gd-nt{font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:#0C1236;margin:0 0 16px}"+
+"#gd-nt .nt-i{display:flex;gap:12px;align-items:flex-start;background:#EEF6F0;border:1px solid #BFD9C6;border-left:4px solid #2E6B3E;border-radius:6px;padding:10px 14px;margin:0 0 8px}"+
+"#gd-nt .nt-t{flex:1;min-width:0;overflow-wrap:anywhere}#gd-nt .nt-t small{display:block;color:#5B6380;font-size:12px;margin-top:2px}"+
+"#gd-nt button{flex:none;background:#fff;color:#0C1236;border:1px solid #0C1236;border-radius:6px;padding:6px 12px;font:500 13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}#gd-nt button[disabled]{opacity:.55;cursor:default}";
+D.head.appendChild(s)}
+function draw(){var d=D.getElementById("gd-dash");if(!d||!d.parentNode||!ITEMS)return;var b=D.getElementById("gd-nt");
+ if(!ITEMS.length){if(b&&b.parentNode)b.parentNode.removeChild(b);return}
+ css();if(!b){b=D.createElement("div");b.id="gd-nt";b.setAttribute("role","status")}
+ if(b.parentNode!==d.parentNode||b.nextSibling!==d)d.parentNode.insertBefore(b,d);
+ var h=ITEMS.map(function(n){return'<div class="nt-i"><div class="nt-t">\u2713 '+esc(n.text)+'<small>'+esc(when(n.ts))+'</small></div><button type="button" data-nt="'+Number(n.id)+'">Got it</button></div>'}).join("");
+ if(b.innerHTML!==h)b.innerHTML=h}
+function load(){if(BUSY||TRIES>=4)return;BUSY=1;TRIES++;api("/portal/notices").then(function(j){BUSY=0;if(j&&Array.isArray(j.items)){ITEMS=j.items;draw()}},function(){BUSY=0})}
+D.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("#gd-nt button[data-nt]");if(!b)return;var id=Number(b.getAttribute("data-nt"));b.disabled=true;
+ ITEMS=(ITEMS||[]).filter(function(n){return Number(n.id)!==id});draw();api("/portal/notices/seen",{method:"POST",body:{ids:[id]}}).then(function(){},function(){})});
+function tick(){try{if(!D.getElementById("gd-dash")||!window.gdcApi)return;if(ITEMS===null)load();else draw()}catch(e){}}
+tick();var k=0,iv=setInterval(function(){tick();if(++k>120)clearInterval(iv)},250);
+window.addEventListener("gdc:rendered",function(){setTimeout(tick,0)});
+}()}catch(e){console.error("gdc footer NOTICES v1",e)}
